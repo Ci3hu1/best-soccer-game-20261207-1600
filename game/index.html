@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derby Senja — Sunset Derby</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #171226; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #game { width: 1280px; height: 800px; display: block; background: #171226; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800"></canvas>
+<div id="status" role="status" aria-live="polite"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
