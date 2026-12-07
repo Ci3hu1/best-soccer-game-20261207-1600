@@ -37,6 +37,7 @@ export function createRenderer(canvas) {
       y: top ? rng.range(58, 90) : rng.range(724, 788),
       r: rng.range(2.2, 3.6),
       c: rng.pick(['#f5a623', '#17b6a4', '#e8e2d4', '#ff5d8f', '#7fb2ff', '#ffd94d']),
+      ph: rng.range(0, Math.PI * 2),
     });
   }
   // The skyline: dark towers with lit windows, and one obelisk.
@@ -86,15 +87,19 @@ export function createRenderer(canvas) {
     ctx.fill();
   }
 
-  function stands() {
+  function stands(state) {
     // The top stand sits below the skyline so the towers peek above it.
     ctx.fillStyle = STAND;
     ctx.fillRect(0, 52, VIEW.width, 44);
     ctx.fillRect(0, 716, VIEW.width, 84);
+    // On a goal the crowd jumps: staggered by each dot's phase, so the
+    // stands visibly erupt in the celebration frame.
+    const celebrating = state.phase === 'goal';
     for (const dot of crowd) {
+      const jump = celebrating ? Math.abs(Math.sin(state.time * 7 + dot.ph)) * 8 : 0;
       ctx.fillStyle = dot.c;
       ctx.beginPath();
-      ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
+      ctx.arc(dot.x, dot.y - jump, dot.r, 0, Math.PI * 2);
       ctx.fill();
     }
     // Floodlight towers at the four corners, glowing over the pitch.
@@ -422,7 +427,7 @@ export function createRenderer(canvas) {
     }
     sky();
     pitch();
-    stands();
+    stands(state);
     if (screen !== SCREEN_TITLE) {
       for (const p of state.players) player(p, p === state.controlled);
       ball(state);
